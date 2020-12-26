@@ -1,5 +1,11 @@
 # Welcome to the Photon-JS wiki!
 
+## Why use Photon-JS ?
+Photon-JS is lightweight and easy to use if you already know JavaScript you 
+find it easy to use. Another thing is Photon-JS will highlight JavaScript 
+code(i.e for loops: {{ for(let user of users) }}) embedded
+into your template.
+
 ## Getting Started
 #### Prerequisites
 Basic Knowledge of JavaScript is essential in order to start using Photon-JS.
