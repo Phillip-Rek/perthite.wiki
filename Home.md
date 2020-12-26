@@ -10,14 +10,14 @@ Photon-JS use double curly brace to render dynamic data.
 Below are two files Express server file _index.js_ and a template file _index.html_
 
 ```
-                                                              Template
+                                                                                                                                Template
 
 <h1>{{ msg }}</h1>
 ```
 
 
 ```
-                                                               JavaScript
+                                                                                                                              JavaScript
 
 const express = require("express");
 const app = express();
@@ -49,11 +49,9 @@ are passed as objects
 
 _For convenience we wont be including express server code_
 
-* forOf loop usage
-
 ```
  
-                                                              JavaScript
+                                                                                                                              JavaScript
 const photon = require("Photon-JS")
 
 let template = photon.render( {srcFile: __dirname + "/View/main.html"},
@@ -64,10 +62,9 @@ let template = photon.render( {srcFile: __dirname + "/View/main.html"},
                                         ]
                                }
                             );
-res.send(template)
 ```
 ```
-                                                              Template
+                                                                                                                                Template
 
 <ul {{ for(let user of users) }}>
      <li>{{ user.name }}</li>
@@ -81,3 +78,31 @@ As depicted from the above example, The usage of for loops is not quite differen
 
 ## Conditionals
 
+```
+ 
+                                                                                                                              JavaScript
+const photon = require("Photon-JS")
+
+let template = photon.render( {srcFile: __dirname + "/View/main.html"},
+                              { 
+                                 users: [
+                                           { name: "User-1", lastname: "Last-N-1" },
+                                           { name: "User-2", lastname: "Last-N-2" }
+                                        ]
+                               }
+                            );
+```
+```
+                                                                                                                                Template
+
+<div {{ if(users[0].name === "Chriss") }}>
+     <h1>IF BLOCK</h1>
+</div>
+<div {{ else if(users[0].name === "User-1") }}>
+     <h1>ELSE IF BLOCK</h1>
+</div>
+<div {{ else }}>
+     <h1>ELSE BLOCK</h1>
+</div>
+```
+This will outputs  <h5> ELSE IF BLOCK </h5> since the condition in the else if block is correct i.e. users[0].name === "User-1"
