@@ -10,14 +10,14 @@ Photon-JS use double curly brace to render dynamic data.
 Below are two files Express server file _index.js_ and a template file _index.html_
 
 ```
-                                                                                                                                Template
+                                                                                                            Template
 
 <h1>{{ msg }}</h1>
 ```
 
 
 ```
-                                                                                                                              JavaScript
+                                                                                                          JavaScript
 
 const express = require("express");
 const app = express();
@@ -39,7 +39,8 @@ function in index.js
 
 As shown from the index.js file, You need to import photon into your Express application.
 Photon will be having a function called render and this function accept two parameters first being the exact
-URL to a template and the second being the data that will be used for replacement into you template. Both of these parameters
+URL to a template and the second being the data that will be used for replacement into you template. 
+Both of these parameters
 are passed as objects
 
 
@@ -51,7 +52,7 @@ _For convenience we wont be including express server code_
 
 ```
  
-                                                                                                                              JavaScript
+                                                                                                          JavaScript
 const photon = require("Photon-JS")
 
 let template = photon.render( {srcFile: __dirname + "/View/main.html"},
@@ -64,7 +65,7 @@ let template = photon.render( {srcFile: __dirname + "/View/main.html"},
                             );
 ```
 ```
-                                                                                                                                Template
+                                                                                                            Template
 
 <ul {{ for(let user of users) }}>
      <li>{{ user.name }}</li>
@@ -74,13 +75,14 @@ This will outputs
 * User-1
 * User-1
 
-As depicted from the above example, The usage of for loops is not quite different from how you do looping in JavaScript. All you have to do is to put your JavaScript syntax inside double curly braces e.g {{ for(let user of users) }}.
+As depicted from the above example, The usage of for loops is not quite different from how you do looping in JavaScript. 
+All you have to do is to put your JavaScript syntax inside double curly braces e.g {{ for(let user of users) }}.
 
 ## Conditionals
 
 ```
  
-                                                                                                                              JavaScript
+                                                                                                          JavaScript
 const photon = require("Photon-JS")
 
 let template = photon.render( {srcFile: __dirname + "/View/main.html"},
@@ -93,7 +95,7 @@ let template = photon.render( {srcFile: __dirname + "/View/main.html"},
                             );
 ```
 ```
-                                                                                                                                Template
+                                                                                                            Template
 
 <div {{ if(users[0].name === "Chriss") }}>
      <h1>IF BLOCK</h1>
@@ -105,4 +107,5 @@ let template = photon.render( {srcFile: __dirname + "/View/main.html"},
      <h1>ELSE BLOCK</h1>
 </div>
 ```
-This will outputs  <h5> ELSE IF BLOCK </h5> since the condition in the else if block is correct i.e. users[0].name === "User-1"
+This will outputs  <h5> ELSE IF BLOCK </h5> since the condition in the else if block is correct 
+i.e. users[0].name === "User-1"
