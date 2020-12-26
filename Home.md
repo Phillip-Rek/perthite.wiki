@@ -4,10 +4,10 @@
 #### Prerequisites
 Basic Knowledge of JavaScript is essential in order to start using Photon-JS.
 
-### Data Binding
+### Usage with Express
 Photon-JS use double curly brace to render dynamic data. 
 
-Below are two files Express server file _index.js_ and a template file _index.html_
+Below are two files Express server file _index.js_ and a template file _views/index.html_
 
 ```
                                                                                                             Template
@@ -18,13 +18,12 @@ Below are two files Express server file _index.js_ and a template file _index.ht
 
 ```
                                                                                                           JavaScript
-
-const express = require("express");
-const app = express();
-const photon = require("../src/photon")
+const Express = require("express");
+const app = Express();
+const photon = require("../src/Photon-JS");
 
 app.get('/', (req, res) => {
-    let template = photon.render({srcFile: __dirname + "/View/main.html"}, {user: "Hello World"});
+    let template = photon.render({srcFile: __dirname + "/views/main.html"}, {user: "Hello World"});
     res.send(template)
 })
 
