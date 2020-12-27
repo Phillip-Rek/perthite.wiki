@@ -1,8 +1,7 @@
 # Welcome to the Photon-JS wiki!
 
 ## Why use Photon-JS ?
-Photon-JS is lightweight and easy to use if you already know JavaScript you 
-find it easy to use. Another thing is Photon-JS will highlight JavaScript 
+Photon-JS is lightweight and easy to use. Another thing is Photon-JS will highlight JavaScript 
 code(i.e for loops: {{ for(let user of users) }}) embedded
 into your template.
 
@@ -60,7 +59,7 @@ _For convenience we wont be including express server code_
                                                                                                           JavaScript
 const photon = require("Photon-JS")
 
-let template = photon.render( {srcFile: __dirname + "/View/main.html"},
+let template = photon.render( {srcFile: __dirname + "/views/main.html"},
                               { 
                                  users: [
                                            { name: "User-1", lastname: "Last-N-1" },
@@ -90,7 +89,7 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
                                                                                                           JavaScript
 const photon = require("Photon-JS")
 
-let template = photon.render( {srcFile: __dirname + "/View/main.html"},
+let template = photon.render( {srcFile: __dirname + "/views/main.html"},
                               { 
                                  users: [
                                            { name: "User-1", lastname: "Last-N-1" },
