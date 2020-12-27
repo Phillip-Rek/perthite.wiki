@@ -29,12 +29,14 @@ const photon = require("../src/Photon-JS");
 
 app.get('/', (req, res) => {
     let template = photon.render(
-            {srcFile: __dirname + "/views/main.html"}, 
-            {user: "Hello World"});
+                       { srcFile: __dirname + "/views/main.html" }, 
+                       { user: "Hello World" });
     res.send(template)
-})
+}
+                   )
 
-app.listen(3000, (err) => { return err && console.err(err) || console.log("server started on port 3000") })
+app.listen(3000, (err) => { return err && console.err(err) || 
+console.log("server started on port 3000") })
 ```
 above code will display the following content on the web browser.
 This is because msg was assigned to "Hello World" on the object that got passed to photon.render 
