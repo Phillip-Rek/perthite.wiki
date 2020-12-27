@@ -22,7 +22,7 @@ Below are two files Express server file _index.js_ and a template file _views/in
 
 
 ```
-                                                                                                          JavaScript
+            JavaScript
 const Express = require("express");
 const app = Express();
 const photon = require("../src/Photon-JS");
