@@ -65,7 +65,7 @@ const photon = require("Photon-JS")
 
 let template = photon.render( 
         { srcFile: __dirname + "/views/main.html" },
-                              { 
+        { 
 
                                          users: [
                                            { name: "User-1", lastname: "Last-N-1" },
