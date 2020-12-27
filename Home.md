@@ -119,3 +119,30 @@ let template = photon.render(
 ```
 This will outputs  <h5> ELSE IF BLOCK </h5> since the condition in the else if block is correct 
 i.e. users[0].name === "User-1"
+
+## Calling functions on a Template
+
+Photon-JS allows you to call a function on a template and the value returned from that function will be rendered and if the function does not return anything and nothing gets rendered from the template in place of that function expression.
+
+```
+              JavaScript
+
+let gb = photon.render(
+            {
+                srcFile: __dirname + "/views/main.html"
+            },
+            {
+                concat: (param = "", param2 = "") => {
+                            return param + " " + param2;
+                        }
+            });
+```
+
+```
+              template
+
+
+<div>{{ concat("hello", "world") }}</div>
+```
+
+This will display: hello world
