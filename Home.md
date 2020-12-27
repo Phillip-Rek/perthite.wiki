@@ -61,6 +61,7 @@ _For convenience we wont be including express server code_
 
 ```
              JavaScript
+
 const photon = require("Photon-JS")
 
 let template = photon.render( 
@@ -90,8 +91,7 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
 
 
 ```
- 
-                                                                                                          JavaScript
+             JavaScript
 const photon = require("Photon-JS")
 
 let template = photon.render( 
