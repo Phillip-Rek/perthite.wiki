@@ -22,7 +22,7 @@ Below are two files Express server file _index.js_ and a template file _views/in
 
 
 ```
-            _JavaScript_
+            JavaScript
 
 const Express = require("express");
 const app = Express();
@@ -60,8 +60,7 @@ are passed as objects
 _For convenience we wont be including express server code_
 
 ```
- 
-                                                                                                          JavaScript
+             JavaScript
 const photon = require("Photon-JS")
 
 let template = photon.render( 
