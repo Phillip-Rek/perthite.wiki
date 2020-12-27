@@ -92,6 +92,7 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
 
 ```
              JavaScript
+
 const photon = require("Photon-JS")
 
 let template = photon.render( 
