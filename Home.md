@@ -68,7 +68,7 @@ let template = photon.render(
         { 
             users: [
                        { name: "User-1", lastname: "Last-N-1" },
-                                           { name: "User-2", lastname: "Last-N-2" }
+                       { name: "User-2", lastname: "Last-N-2" }
                    ]
         });
 ```
