@@ -127,7 +127,7 @@ Photon-JS allows you to call a function on a template and the value returned fro
 ```
               JavaScript
 
-let gb = photon.render(
+let template = photon.render(
             {
                 srcFile: __dirname + "/views/main.html"
             },
