@@ -29,8 +29,8 @@ const photon = require("../src/Photon-JS");
 
 app.get('/', (req, res) => {
     let template = photon.render(
-   {srcFile: __dirname + "/views/main.html"}, 
-   {user: "Hello World"});
+            {srcFile: __dirname + "/views/main.html"}, 
+            {user: "Hello World"});
     res.send(template)
 })
 
