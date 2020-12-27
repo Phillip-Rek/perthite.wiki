@@ -28,7 +28,8 @@ const app = Express();
 const photon = require("../src/Photon-JS");
 
 app.get('/', (req, res) => {
-    let template = photon.render({srcFile: __dirname + "/views/main.html"}, {user: "Hello World"});
+    let template = 
+photon.render({srcFile: __dirname + "/views/main.html"}, {user: "Hello World"});
     res.send(template)
 })
 
@@ -59,8 +60,10 @@ _For convenience we wont be including express server code_
                                                                                                           JavaScript
 const photon = require("Photon-JS")
 
-let template = photon.render( {srcFile: __dirname + "/views/main.html"},
+let template = photon.render( 
+{srcFile: __dirname + "/views/main.html"},
                               { 
+
                                  users: [
                                            { name: "User-1", lastname: "Last-N-1" },
                                            { name: "User-2", lastname: "Last-N-2" }
