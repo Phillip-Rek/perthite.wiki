@@ -26,7 +26,7 @@ Below are two files Express server file _index.js_ and a template file _views/in
 
 const Express = require("express");
 const app = Express();
-const photon = require("../src/Photon-JS");
+const photon = require("Photon-JS");
 
 app.get('/', (req, res) => {
     let template = photon.render(
