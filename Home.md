@@ -142,7 +142,7 @@ app.get("/", (req, res)=>{
 ```
 
 ```
-                template
+                Template
 
 
 <div>{{ concat("hello", "world") }}</div>
