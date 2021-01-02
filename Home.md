@@ -108,7 +108,7 @@ app.get("/", (req, res)=>{
     });
 ```
 ```
-                                                                                                            Template
+<div style="color: red">Template</div>
 
 <div {{ if(users[0].name === "Chriss") }}>
      <h1>IF BLOCK</h1>
