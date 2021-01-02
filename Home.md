@@ -1,7 +1,7 @@
 ``# Welcome to the potassium wiki!
 
 ## Why use potassium ?
-potassium is lightweight and easy to use. Another thing is potassium will highlight JavaScript 
+potassium is lightweight thus has a shallow learning curve. Another thing is potassium will highlight JavaScript 
 code(i.e for loops: {{ for(let user of users) }}) embedded
 into your template.
 
