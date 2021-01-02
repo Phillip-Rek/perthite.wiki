@@ -1,16 +1,16 @@
-``# Welcome to the Photon-JS wiki!
+``# Welcome to the potassium wiki!
 
-## Why use Photon-JS ?
-Photon-JS is lightweight and easy to use. Another thing is Photon-JS will highlight JavaScript 
+## Why use potassium ?
+potassium is lightweight and easy to use. Another thing is potassium will highlight JavaScript 
 code(i.e for loops: {{ for(let user of users) }}) embedded
 into your template.
 
 ## Getting Started
 #### Prerequisites
-Basic Knowledge of JavaScript is essential in order to start using Photon-JS.
+Basic Knowledge of JavaScript is essential in order to start using potassium.
 
 ### Usage with Express
-Photon-JS use double curly brace to render dynamic data. 
+potassium use double curly brace to render dynamic data. 
 
 Below are two files Express server file _index.js_ and a template file _views/index.html_
 
@@ -26,7 +26,7 @@ Below are two files Express server file _index.js_ and a template file _views/in
 
 const Express = require("express");
 const app = Express();
-const photon = require("Photon-JS");
+const photon = require("potassium");
 
 app.engine('html', photon.engine)
 app.set('views', './views')
@@ -61,7 +61,7 @@ are passed as objects
 ```
                 JavaScript
 
-const photon = require("Photon-JS")
+const photon = require("potassium")
 
 app.engine('html', ft.engine)
 app.set('views', './views')
@@ -94,7 +94,7 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
 ```
                 JavaScript
 
-const photon = require("Photon-JS")
+const photon = require("potassium")
 
 app.engine('html', ft.engine)
 app.set('views', './views')
@@ -125,7 +125,7 @@ i.e. users[0].name === "User-1"
 
 ## Calling functions on a Template
 
-Photon-JS allows you to call a function on a template and the value returned from that function will be rendered and if the function does not return anything and nothing gets rendered from the template in place of that function expression.
+potassium allows you to call a function on a template and the value returned from that function will be rendered and if the function does not return anything and nothing gets rendered from the template in place of that function expression.
 
 ```
                 JavaScript
