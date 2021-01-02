@@ -15,14 +15,14 @@ Photon-JS use double curly brace to render dynamic data.
 Below are two files Express server file _index.js_ and a template file _views/index.html_
 
 ```
-                                                                                                            Template
+                Template
 
 <h1>{{ msg }}</h1>
 ```
 
 
 ```
-            JavaScript
+                JavaScript
 
 const Express = require("express");
 const app = Express();
@@ -59,7 +59,7 @@ are passed as objects
 ## Looping
 
 ```
-             JavaScript
+                JavaScript
 
 const photon = require("Photon-JS")
 
@@ -75,7 +75,7 @@ app.get("/", (req, res)=>{
     });
 ```
 ```
-                                                                                                            Template
+                Template
 
 <ul {{ for(let user of users) }}>
      <li>{{ user.name }}</li>
@@ -92,7 +92,7 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
 
 
 ```
-             JavaScript
+                JavaScript
 
 const photon = require("Photon-JS")
 
@@ -108,7 +108,7 @@ app.get("/", (req, res)=>{
     });
 ```
 ```
-<div style="color: red">Template</div>
+                Template
 
 <div {{ if(users[0].name === "Chriss") }}>
      <h1>IF BLOCK</h1>
@@ -128,7 +128,7 @@ i.e. users[0].name === "User-1"
 Photon-JS allows you to call a function on a template and the value returned from that function will be rendered and if the function does not return anything and nothing gets rendered from the template in place of that function expression.
 
 ```
-              JavaScript
+                JavaScript
 
 app.engine('html', ft.engine)
 app.set('views', './views')
@@ -142,7 +142,7 @@ app.get("/", (req, res)=>{
 ```
 
 ```
-              template
+                template
 
 
 <div>{{ concat("hello", "world") }}</div>
