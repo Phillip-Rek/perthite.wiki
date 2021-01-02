@@ -33,7 +33,7 @@ app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get('/', (req, res) => {
-    res.render("main.html" , { user: "Hello World" });
+    res.render("main" , { user: "Hello World" });
 }
                    )
 
@@ -68,7 +68,7 @@ app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
-    res.render("/views/main.html", { 
+    res.render("main", { 
             users: [{ name: "User-1", lastname: "Last-N-1" },
                     { name: "User-2", lastname: "Last-N-2" }]
         }
@@ -101,7 +101,7 @@ app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
-    res.render("/views/main.html", { 
+    res.render("main", { 
             users: [{ name: "User-1", lastname: "Last-N-1" },
                     { name: "User-2", lastname: "Last-N-2" }]
         }
@@ -135,7 +135,7 @@ app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
-    res.render("/views/main.html", { 
+    res.render("main", { 
             concat: (arg1, arg2)=> { return arg1 + arg2 }
         }
     });
