@@ -1,4 +1,4 @@
-# Welcome to the Photon-JS wiki!
+``# Welcome to the Photon-JS wiki!
 
 ## Why use Photon-JS ?
 Photon-JS is lightweight and easy to use. Another thing is Photon-JS will highlight JavaScript 
@@ -28,11 +28,12 @@ const Express = require("express");
 const app = Express();
 const photon = require("Photon-JS");
 
+app.engine('html', photon.engine)
+app.set('views', './views')
+app.set('view engine', 'html')
+
 app.get('/', (req, res) => {
-    let template = photon.render(
-            { srcFile: __dirname + "/views/main.html" }, 
-            { user: "Hello World" });
-    res.send(template)
+    res.render("main.html" , { user: "Hello World" });
 }
                    )
 
@@ -57,21 +58,21 @@ are passed as objects
 ***
 ## Looping
 
-_For convenience we wont be including express server code_
-
 ```
              JavaScript
 
 const photon = require("Photon-JS")
 
-let template = photon.render( 
-        { srcFile: __dirname + "/views/main.html" },
-        { 
-            users: [
-                       { name: "User-1", lastname: "Last-N-1" },
-                       { name: "User-2", lastname: "Last-N-2" }
-                   ]
-        });
+app.engine('html', ft.engine)
+app.set('views', './views')
+app.set('view engine', 'html')
+
+app.get("/", (req, res)=>{
+    res.render("/views/main.html", { 
+            users: [{ name: "User-1", lastname: "Last-N-1" },
+                    { name: "User-2", lastname: "Last-N-2" }]
+        }
+    });
 ```
 ```
                                                                                                             Template
@@ -95,14 +96,16 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
 
 const photon = require("Photon-JS")
 
-let template = photon.render( 
-        { srcFile: __dirname + "/views/main.html" },
-        { 
-            users: [
-                       { name: "User-1", lastname: "Last-N-1" },
-                       { name: "User-2", lastname: "Last-N-2" }
-                   ]
-        });
+app.engine('html', ft.engine)
+app.set('views', './views')
+app.set('view engine', 'html')
+
+app.get("/", (req, res)=>{
+    res.render("/views/main.html", { 
+            users: [{ name: "User-1", lastname: "Last-N-1" },
+                    { name: "User-2", lastname: "Last-N-2" }]
+        }
+    });
 ```
 ```
                                                                                                             Template
@@ -127,15 +130,15 @@ Photon-JS allows you to call a function on a template and the value returned fro
 ```
               JavaScript
 
-let template = photon.render(
-            {
-                srcFile: __dirname + "/views/main.html"
-            },
-            {
-                concat: (param = "", param2 = "") => {
-                            return param + " " + param2;
-                        }
-            });
+app.engine('html', ft.engine)
+app.set('views', './views')
+app.set('view engine', 'html')
+
+app.get("/", (req, res)=>{
+    res.render("/views/main.html", { 
+            concat: (arg1, arg2)=> { return arg1 + arg2 }
+        }
+    });
 ```
 
 ```
