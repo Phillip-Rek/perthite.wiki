@@ -136,7 +136,7 @@ app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
     res.render("main", { 
-            concat: (arg1, arg2)=> { return arg1 + arg2 }
+            concat: (arg1, arg2)=> { return arg1 + " " + arg2 }
         }
     });
 ```
