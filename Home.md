@@ -1,47 +1,47 @@
-``# Welcome to the potassium wiki!
+``# Welcome to the pertite wiki!
 
-## Why use potassium ?
-potassium is lightweight thus has a shallow learning curve. Another thing is potassium will highlight JavaScript 
+## Why use pertite ?
+pertite is lightweight thus has a shallow learning curve. Another thing is pertite will highlight JavaScript
 code(i.e for loops: {{ for(let user of users) }}) embedded
 into your template.
 
 ## Getting Started
 #### Prerequisites
-Basic Knowledge of JavaScript is essential in order to start using potassium.
+Basic Knowledge of JavaScript is essential in order to start using pertite.
 
 ### Usage with Express
-potassium use double curly brace to render dynamic data. 
+pertite use double curly brace to render dynamic data.
 
 Below are two files Express server file _index.js_ and a template file _views/index.html_
 
 ```
-                Template
+Template
 
 <h1>{{ msg }}</h1>
 ```
 
 
 ```
-                JavaScript
+JavaScript
 
 const Express = require("express");
 const app = Express();
-const photon = require("potassium");
+const photon = require("pertite");
 
 app.engine('html', photon.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get('/', (req, res) => {
-    res.render("main" , { user: "Hello World" });
+res.render("main" , { user: "Hello World" });
 }
-                   )
+)
 
-app.listen(3000, (err) => { return err && console.err(err) || 
+app.listen(3000, (err) => { return err && console.err(err) ||
 console.log("server started on port 3000") })
 ```
 above code will display the following content on the web browser.
-This is because msg was assigned to "Hello World" on the object that got passed to photon.render 
+This is because msg was assigned to "Hello World" on the object that got passed to photon.render
 function in index.js
 
 #### Hello World
@@ -49,7 +49,7 @@ function in index.js
 
 As shown from the index.js file, You need to import photon into your Express application.
 Photon will be having a function called render and this function accept two parameters first being the exact
-URL to a template and the second being the data that will be used for replacement into you template. 
+URL to a template and the second being the data that will be used for replacement into you template.
 Both of these parameters
 are passed as objects
 
@@ -59,90 +59,91 @@ are passed as objects
 ## Looping
 
 ```
-                JavaScript
+JavaScript
 
-const photon = require("potassium")
+const photon = require("pertite")
 
 app.engine('html', ft.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
-    res.render("main", { 
-            users: [{ name: "User-1", lastname: "Last-N-1" },
-                    { name: "User-2", lastname: "Last-N-2" }]
-        }
-    });
+res.render("main", {
+users: [{ name: "User-1", lastname: "Last-N-1" },
+{ name: "User-2", lastname: "Last-N-2" }]
+}
+});
 ```
 ```
-                Template
+Template
 
 <ul {{ for(let user of users) }}>
-     <li>{{ user.name }}</li>
+    <li>{{ user.name }}</li>
 </ul>
 ```
 This will outputs
 * User-1
 * User-1
 
-As depicted from the above example, The usage of for loops is not quite different from how you do looping in JavaScript. 
+As depicted from the above example, The usage of for loops is not quite different from how you do looping in JavaScript.
 All you have to do is to put your JavaScript syntax inside double curly braces e.g {{ for(let user of users) }}.
 
 ## Conditionals
 
 
 ```
-                JavaScript
+JavaScript
 
-const photon = require("potassium")
+const photon = require("pertite")
 
 app.engine('html', ft.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
-    res.render("main", { 
-            users: [{ name: "User-1", lastname: "Last-N-1" },
-                    { name: "User-2", lastname: "Last-N-2" }]
-        }
-    });
+res.render("main", {
+users: [{ name: "User-1", lastname: "Last-N-1" },
+{ name: "User-2", lastname: "Last-N-2" }]
+}
+});
 ```
 ```
-                Template
+Template
 
 <div {{ if(users[0].name === "Chriss") }}>
-     <h1>IF BLOCK</h1>
+    <h1>IF BLOCK</h1>
 </div>
 <div {{ else if(users[0].name === "User-1") }}>
-     <h1>ELSE IF BLOCK</h1>
+    <h1>ELSE IF BLOCK</h1>
 </div>
 <div {{ else }}>
-     <h1>ELSE BLOCK</h1>
+    <h1>ELSE BLOCK</h1>
 </div>
 ```
-This will outputs  <h5> ELSE IF BLOCK </h5> since the condition in the else if block is correct 
+This will outputs <h5> ELSE IF BLOCK </h5> since the condition in the else if block is correct
 i.e. users[0].name === "User-1"
 
 ## Calling functions on a Template
 
-potassium allows you to call a function on a template and the value returned from that function will be rendered and if the function does not return anything and nothing gets rendered from the template in place of that function expression.
+pertite allows you to call a function on a template and the value returned from that function will be rendered and if
+the function does not return anything and nothing gets rendered from the template in place of that function expression.
 
 ```
-                JavaScript
+JavaScript
 
 app.engine('html', ft.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
 app.get("/", (req, res)=>{
-    res.render("main", { 
-            concat: (arg1, arg2)=> { return arg1 + " " + arg2 }
-        }
-    });
+res.render("main", {
+concat: (arg1, arg2)=> { return arg1 + " " + arg2 }
+}
+});
 ```
 
 ```
-                Template
+Template
 
 
 <div>{{ concat("hello", "world") }}</div>
