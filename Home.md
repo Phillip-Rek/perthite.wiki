@@ -1,14 +1,14 @@
-``# Welcome to the pertite wiki!
+``# Welcome to the perthite wiki!
 
-## Why use pertite ?
-pertite is lightweight thus has a shallow learning curve.
+## Why use perthite ?
+perthite is lightweight thus has a shallow learning curve.
 
 ## Getting Started
 #### Prerequisites
-Basic Knowledge of JavaScript is essential in order to start using pertite.
+Basic Knowledge of JavaScript is essential in order to start using perthite.
 
 ### Usage with Express
-pertite use double curly brace to render dynamic data.
+perthite use double curly brace to render dynamic data.
 
 Below are two files Express server file _index.js_ and a template file _views/index.html_
 
@@ -24,9 +24,9 @@ JavaScript
 
 const Express = require("express");
 const app = Express();
-const photon = require("pertite");
+const perthite = require("perthite");
 
-app.engine('html', photon.engine)
+app.engine('html', perthite.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
@@ -39,14 +39,14 @@ app.listen(3000, (err) => { return err && console.err(err) ||
 console.log("server started on port 3000") })
 ```
 above code will display the following content on the web browser.
-This is because msg was assigned to "Hello World" on the object that got passed to photon.render
+This is because msg was assigned to "Hello World" on the object that got passed to perthite.render
 function in index.js
 
 #### Hello World
 
 
 As shown from the index.js file, You need to import photon into your Express application.
-Photon will be having a function called render and this function accept two parameters first being the exact
+Perthite will be having a function called render and this function accept two parameters first being the exact
 URL to a template and the second being the data that will be used for replacement into you template.
 Both of these parameters
 are passed as objects
@@ -59,9 +59,9 @@ are passed as objects
 ```
 JavaScript
 
-const photon = require("pertite")
+const perthite = require("perthite")
 
-app.engine('html', photon.engine)
+app.engine('html', perthite.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
@@ -92,9 +92,9 @@ All you have to do is to put your JavaScript syntax inside double curly braces e
 ```
 JavaScript
 
-const photon = require("pertite")
+const perthite = require("perthite")
 
-app.engine('html', ft.engine)
+app.engine('html', perthite.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
@@ -123,13 +123,13 @@ i.e. users[0].name === "User-1"
 
 ## Calling functions on a Template
 
-pertite allows you to call a function on a template and the value returned from that function will be rendered and if
+perthite allows you to call a function on a template and the value returned from that function will be rendered and if
 the function does not return anything and nothing gets rendered from the template in place of that function expression.
 
 ```
 JavaScript
 
-app.engine('html', ft.engine)
+app.engine('html', perthite.engine)
 app.set('views', './views')
 app.set('view engine', 'html')
 
