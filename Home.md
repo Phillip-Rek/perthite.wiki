@@ -1,9 +1,7 @@
 ``# Welcome to the pertite wiki!
 
 ## Why use pertite ?
-pertite is lightweight thus has a shallow learning curve. Another thing is pertite will highlight JavaScript
-code(i.e for loops: {{ for(let user of users) }}) embedded
-into your template.
+pertite is lightweight thus has a shallow learning curve.
 
 ## Getting Started
 #### Prerequisites
